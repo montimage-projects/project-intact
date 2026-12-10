@@ -1,0 +1,11 @@
+apiVersion: v2
+
+name: avl-trace-collector
+
+description: A Helm chart for the AVL trace collector in the INTACT project
+
+type: application
+
+version: 0.1.0
+
+appVersion: "0.1.0"

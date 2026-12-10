@@ -1,0 +1,32 @@
+# Number of trace collector replicas
+replicaCount: 1
+
+# Configuration for the AVL trace collector
+traceCollector:
+
+  image:
+    repository: ghcr.io/montimage-projects/project-intact/avl-trace-collector
+    tag: "0.1.0"
+    pullPolicy: IfNotPresent
+
+  config:
+    measurementApiUrl: ""
+    measurementApiTimeout: 60
+
+    traceDirectory: /data/raw
+    processedDirectory: /data/processed
+
+    windowSizeS: 0.1
+    powerSamplingRate: 100000
+    powerTimeOffsetS: 0.0
+
+  secret:
+    name: power-monitoring-client
+    key: api-key
+
+  resources: {}
+
+# Pod-local storage for collected and processed measurements
+traceData:
+  volumeName: trace-data
+  mountPath: /data

@@ -1,0 +1,26 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: avl-trace-collector
+
+spec:
+  replicas: {{ .Values.replicaCount }}
+
+  selector:
+    matchLabels:
+      app: avl-trace-collector
+
+  template:
+    metadata:
+      labels:
+        app: avl-trace-collector
+
+    spec:
+      containers:
+        {{- include "avl.traceCollector.container" . | nindent 8 }}
+
+      volumes:
+        - name: {{ .Values.traceData.volumeName }}
+          emptyDir: {}
